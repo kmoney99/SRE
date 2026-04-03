@@ -1,0 +1,86 @@
+/* Leaflet CSS — must come FIRST before @tailwind directives */
+@import "leaflet/dist/leaflet.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --sidebar-width: 240px;
+}
+
+@layer base {
+  html {
+    font-family: Inter, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    @apply bg-slate-50 text-slate-900;
+  }
+
+  * {
+    @apply border-slate-200;
+  }
+}
+
+@layer components {
+  /* ---- Scrollbar styling ---- */
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e1 transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 5px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 4px;
+  }
+
+  /* ---- Call timer glow ---- */
+  .timer-active {
+    @apply text-emerald-500 font-mono font-bold text-2xl;
+    text-shadow: 0 0 12px rgba(16, 185, 129, 0.4);
+  }
+
+  /* ---- Priority badge ---- */
+  .priority-badge {
+    @apply text-xs font-semibold px-2 py-0.5 rounded-full border;
+  }
+
+  /* ---- Script text ---- */
+  .script-text {
+    @apply text-base leading-relaxed text-slate-700 whitespace-pre-wrap;
+    font-family: Georgia, serif;
+  }
+
+  /* ---- Outcome button ---- */
+  .outcome-btn {
+    @apply w-full py-3 px-4 rounded-lg font-semibold text-sm transition-all
+           flex items-center justify-center gap-2 border-2;
+  }
+  .outcome-btn:hover {
+    @apply scale-[1.02] shadow-md;
+  }
+  .outcome-btn:active {
+    @apply scale-[0.98];
+  }
+}
+
+/* ---- Leaflet map container ---- */
+.leaflet-container {
+  height: 100%;
+  width: 100%;
+  border-radius: 0.5rem;
+  z-index: 0;
+}
+
+/* ---- Ensure Leaflet tiles show above nothing but below modals ---- */
+.leaflet-pane {
+  z-index: 0 !important;
+}
+.leaflet-top,
+.leaflet-bottom {
+  z-index: 1 !important;
+}
